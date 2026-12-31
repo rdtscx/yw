@@ -224,7 +224,12 @@ dialog::backdrop{background:rgba(0,0,0,.42);backdrop-filter:blur(2px)}
         code.className = 'code';
         code.textContent = o.value;
         code.title = '点击复制指令';
-        code.addEventListener('click', function(){ copy(o.value); });
+        code.addEventListener('click', function(){
+          copy(o.value);
+          if (/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)){
+            location.href = 'sms:' + o.dest + '?body=' + encodeURIComponent(o.value);
+          }
+        });
         ln.appendChild(code);
         ln.appendChild(document.createTextNode(' 至 ' + o.dest));
       } else {
