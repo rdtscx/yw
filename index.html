@@ -101,7 +101,7 @@ dialog::backdrop{background:rgba(0,0,0,.42);backdrop-filter:blur(2px)}
 <script>
 (function(){
   var data = JSON.parse(document.getElementById('raw').textContent);
-  var GROUPS = {quick:'快捷入口', free:'免费业务', flow:'流量业务'};
+  var ORDER = ['快捷入口', '免费业务', '流量业务'];
   var listEl = document.getElementById('list');
   var qEl = document.getElementById('q');
   var sheet = document.getElementById('sheet');
@@ -211,7 +211,7 @@ dialog::backdrop{background:rgba(0,0,0,.42);backdrop-filter:blur(2px)}
   function render(filter){
     var f = (filter || '').trim().toLowerCase();
     listEl.innerHTML = '';
-    var order = ['quick','free','flow'];
+    var order = ORDER;
     var shown = 0;
     order.forEach(function(g){
       var items = data.items.filter(function(it){ return it.group === g; });
@@ -224,7 +224,7 @@ dialog::backdrop{background:rgba(0,0,0,.42);backdrop-filter:blur(2px)}
       });
       if (!rows.length) return;
       var h = document.createElement('h2');
-      h.textContent = GROUPS[g];
+      h.textContent = g;
       var ul = document.createElement('ul');
       rows.forEach(function(li){ ul.appendChild(li); });
       listEl.appendChild(h); listEl.appendChild(ul);
