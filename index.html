@@ -153,6 +153,14 @@ dialog::backdrop{background:rgba(0,0,0,.42);backdrop-filter:blur(2px)}
     }).join(' ')).toLowerCase();
   }
 
+  function optLabel(item, opt, i){
+    if (opt.label) return opt.label;
+    var v = String(opt.value || '');
+    var m = v.match(/(\d+)y\/?$/i) || v.match(/prepaidCreditGift(\d+)/i) || v.match(/(\d+)y(?:#|\?|$)/i);
+    if (m) return m[1] + '元档';
+    return '方案 ' + (i + 1);
+  }
+
   function showSheet(item){
     var t = document.getElementById('sheetTitle');
     var hint = document.getElementById('sheetHint');
@@ -160,12 +168,12 @@ dialog::backdrop{background:rgba(0,0,0,.42);backdrop-filter:blur(2px)}
     t.textContent = item.name;
     hint.textContent = '共 ' + item.opts.length + ' 个可选项';
     body.innerHTML = '';
-    item.opts.forEach(function(opt){
+    item.opts.forEach(function(opt, i){
       var row = document.createElement('div');
       row.className = 'opt';
       var label = document.createElement('div');
       label.className = 't';
-      label.textContent = opt.label || '打开办理页面';
+      label.textContent = optLabel(item, opt, i);
       var btnWrap = document.createElement('div');
       btnWrap.className = 'k';
       var btn = document.createElement('a');
