@@ -35,9 +35,11 @@ h1{font-size:19px;line-height:1.35;margin:0 0 4px;letter-spacing:.2px}
 .search svg{flex:none;opacity:.5}
 .search input{flex:1;min-width:0;border:0;background:transparent;color:var(--fg);font-size:14px;outline:none}
 .search input::placeholder{color:var(--muted)}
-h2{font-size:12px;font-weight:600;letter-spacing:.6px;color:var(--muted);margin:18px 2px 7px;text-transform:none}
+h2{font-size:12px;font-weight:600;letter-spacing:.6px;color:var(--muted);margin:18px 2px 7px}
+h2 .tail{font-weight:400;letter-spacing:0;opacity:.85}
 ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 li{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line)}
+li:hover{background:var(--tap)}
 .name{flex:1;min-width:0;padding:12px 0;font-size:14.5px;line-height:1.45;
   overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .go{flex:none;display:inline-flex;align-items:center;gap:4px;padding:6px 12px;border-radius:999px;
@@ -45,8 +47,12 @@ li{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line)}
   text-decoration:none;cursor:pointer;font-weight:600;white-space:nowrap}
 .go:active{transform:scale(.97)}
 .go.muted{color:var(--muted);background:transparent;border-color:var(--line);font-weight:500}
-li:has(.go){-webkit-tap-highlight-color:transparent}
-li:hover{background:var(--tap)}
+.way{flex:none;max-width:min(56%,330px);text-align:right;font-size:12.5px;line-height:1.6;
+  color:var(--muted);padding:12px 0 12px 14px}
+.way .ln{display:block;word-break:break-word}
+.way .code{color:var(--accent);font-weight:600;cursor:pointer;font-variant-numeric:tabular-nums;
+  text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;-webkit-tap-highlight-color:transparent}
+.way .code:active{opacity:.55}
 .empty{color:var(--muted);text-align:center;padding:34px 0;font-size:13.5px}
 footer{color:var(--muted);font-size:11.5px;text-align:center;padding:26px 0 0;line-height:1.8}
 dialog{border:0;border-radius:16px;padding:0;max-width:min(92vw,460px);width:100%;
@@ -87,7 +93,7 @@ dialog::backdrop{background:rgba(0,0,0,.42);backdrop-filter:blur(2px)}
   </div>
 
   <main id="list"></main>
-  <footer>点击「进入」直达办理页面；短信类业务会复制开通指令<br/>数据取自用户整理文本，共 <span id="cnt">0</span> 条</footer>
+  <footer>有链接的业务点「进入」直达办理页<br/>无链接业务统一放在页面最下方，右侧即办理方式，短信指令点一下可复制</footer>
 </div>
 
 <dialog id="sheet">
@@ -97,7 +103,7 @@ dialog::backdrop{background:rgba(0,0,0,.42);backdrop-filter:blur(2px)}
 </dialog>
 <div class="toast" id="toast"></div>
 
-<script type="application/json" id="raw">{"title":"北京移动免费业务一览表","sub":"自用，取自【King €hou】整理","items":[{"group":"快捷入口","name":"app 一键查","opts":[{"type":"url","label":"","value":"https://dx.10086.cn/A/NOoiMg"}]},{"group":"快捷入口","name":"已定业务","opts":[{"type":"url","label":"","value":"https://dx.10086.cn/A/0k6JBVre"}]},{"group":"快捷入口","name":"卡劵","opts":[{"type":"url","label":"","value":"https://dx.10086.cn/h9vP"}]},{"group":"免费业务","name":"北京移动全球通新年音乐会门票（抽奖）","opts":[{"type":"url","label":"","value":"https://h5.bj.10086.cn/cmcc_activity/act-qqtysj/index.html"}]},{"group":"免费业务","name":"超级SIM卡-补换卡（全球通普卡及以上客户免费）","opts":[{"type":"text","label":"","value":"营业厅"}]},{"group":"免费业务","name":"网龄成长计划","opts":[{"type":"url","label":"","value":"https://dev.coc.10086.cn/coc/web6/ageFeedbackV2/"}]},{"group":"免费业务","name":"流量节节高任务（每月4日起可领）","opts":[{"type":"url","label":"","value":"https://service.bj.10086.cn/nwt/portal/trafficStepUp"}]},{"group":"免费业务","name":"体验官服务包（每月3GB通用流量）","opts":[{"type":"url","label":"","value":"https://service.bj.10086.cn/nwt/portal/tyFreeProPage"}]},{"group":"免费业务","name":"5GA北交大包（有效期2个月）","opts":[{"type":"url","label":"","value":"https://xyw.bj.10086.cn/static/pages/vgop/mkt/#/jiaoDaPackage"}]},{"group":"免费业务","name":"5G-A高铁尊享服务体验包","opts":[{"type":"url","label":"","value":"https://dev.coc.10086.cn/coc/web6/railPackage/?pageId=2114631313827336192&channelId=P00000004914"}]},{"group":"免费业务","name":"活动场景体验包（每月可领1次）","opts":[{"type":"url","label":"","value":"https://wx.10086.cn/website/businessPlatform/shopDetail?productId=2180001&productCode=15570809"}]},{"group":"免费业务","name":"5G-A场馆提速包（每月可领4次）","opts":[{"type":"url","label":"","value":"https://wx.10086.cn/website/businessPlatform/shopDetail?productId=2180654&productCode=6611842"}]},{"group":"免费业务","name":"5G优享速率体验","opts":[{"type":"sms","label":"","value":"KT5GSLTY","dest":"10086"}]},{"group":"免费业务","name":"套餐资源升级礼（承诺套餐不降档）","opts":[{"type":"url","label":"","value":"https://service.bj.10086.cn/nwt/portal/packageResourceUpGift"}]},{"group":"免费业务","name":"承诺消费预存赠费（低消按前三月均值）","opts":[{"type":"text","label":"","value":"打 10086123 登记需求，坐等专员回电即可办理"}]},{"group":"免费业务","name":"承诺低消有礼回馈版18元档（低消按前三月均值）","opts":[{"type":"text","label":"","value":"打 10086123 登记需求，坐等专员回电即可办理"}]},{"group":"免费业务","name":"承诺低消资源回馈版（低消按前三月均值）","opts":[{"type":"url","label":"","value":"https://service.bj.10086.cn/nwt/portal/cndxzykhb"}]},{"group":"免费业务","name":"承诺低消权益回馈版（低消按前三月均值）","opts":[{"type":"text","label":"","value":"打 10086123 登记需求，坐等专员回电即可办理"}]},{"group":"免费业务","name":"AI铃通体验版","opts":[{"type":"url","label":"","value":"https://wx.10086.cn/website/businessPlatform/shopDetail?productId=2159587&productCode=7693523"}]},{"group":"免费业务","name":"新通话基础会员","opts":[{"type":"sms","label":"","value":"KTXTHJC","dest":"10086"}]},{"group":"免费业务","name":"新通话-趣味通话","opts":[{"type":"sms","label":"","value":"KTQWTH","dest":"10086"}]},{"group":"免费业务","name":"新通话-DC基础功能","opts":[{"type":"sms","label":"","value":"KTXTHDC","dest":"10086"}]},{"group":"免费业务","name":"通话升级服务","opts":[{"type":"url","label":"","value":"https://newcall.5gnewcall.cn:8443/basicservice/"}]},{"group":"免费业务","name":"数字生活特权包","opts":[{"type":"url","label":"","value":"https://dev.coc.10086.cn/coc/web2/numericalLiving/?pageId=1672768668882481152&channelId=P00000003034"}]},{"group":"免费业务","name":"视频彩铃功能","opts":[{"type":"sms","label":"","value":"KTSP","dest":"10086"}]},{"group":"免费业务","name":"音频彩铃功能（免费版）","opts":[{"type":"sms","label":"","value":"KTCLMF","dest":"10086"}]},{"group":"免费业务","name":"咪咕AI名片体验包","opts":[{"type":"text","label":"","value":"“中移AI名片”小程序"}]},{"group":"免费业务","name":"防诈骗来电号码提示服务","opts":[{"type":"sms","label":"","value":"KTTXCY","dest":"10086"}]},{"group":"免费业务","name":"高频骚扰电话拦截业务","opts":[{"type":"sms","label":"","value":"KTFSR","dest":"10086"}]},{"group":"免费业务","name":"短信免打扰服务","opts":[{"type":"sms","label":"","value":"KTDXJS","dest":"10086"}]},{"group":"免费业务","name":"省心服务2023版","opts":[{"type":"url","label":"","value":"https://service.bj.10086.cn/m/initMobilePro/initMProduct002Data.action"}]},{"group":"免费业务","name":"新业务礼包（含北京移动黄金会员生活版）","opts":[{"type":"sms","label":"","value":"KTXYWLB","dest":"10086"}]},{"group":"免费业务","name":"北京移动黄金会员生活版（12个月）","opts":[{"type":"sms","label":"","value":"KTPLUSRHB","dest":"10086"}]},{"group":"免费业务","name":"北京移动黄金会员生活版年礼包","opts":[{"type":"sms","label":"","value":"KTHJRHNB","dest":"10086"}]},{"group":"免费业务","name":"咪咕视频钻石会员年包合约（含北京移动黄金会员生活版年包）","opts":[{"type":"url","label":"","value":"https://xyw.bj.10086.cn/static/pages/vgop/mkt/#/miguVideoYear"}]},{"group":"免费业务","name":"咪咕视频会员体验包","opts":[{"type":"sms","label":"","value":"KTMGSPTYB","dest":"10086"}]},{"group":"免费业务","name":"咪咕视频足球全通体验包","opts":[{"type":"url","label":"","value":"https://xyw.bj.10086.cn/static/pages/vgop/mkt/#/miguFootball1119"}]},{"group":"免费业务","name":"咪咕视频篮球通体验包","opts":[{"type":"url","label":"","value":"https://xyw.bj.10086.cn/static/pages/vgop/mkt/#/miguBasketball1119"}]},{"group":"免费业务","name":"云游戏会员体验包","opts":[{"type":"sms","label":"","value":"KTYXTYB","dest":"10086"}]},{"group":"免费业务","name":"多方通话（全国版）","opts":[{"type":"sms","label":"","value":"KTDFTHYW","dest":"10086"}]},{"group":"免费业务","name":"移动秘书（仅全球通后付费客户免费）","opts":[{"type":"sms","label":"","value":"KTYDMS","dest":"10086"}]},{"group":"免费业务","name":"新闻早晚报免费体验（每日2期）","opts":[{"type":"sms","label":"00","value":"CXPTY","dest":"106580"}]},{"group":"免费业务","name":"5G头条资讯手机报（每日1期）","opts":[{"type":"text","label":"","value":"营业厅"}]},{"group":"免费业务","name":"5G文娱头条手机报（每周五1期）","opts":[{"type":"text","label":"","value":"营业厅"}]},{"group":"免费业务","name":"全球通专刊（免费）（每周日1期）","opts":[{"type":"sms","label":"00","value":"QQT","dest":"106580"}]},{"group":"免费业务","name":"动感地带专刊（免费）（每周六1期）","opts":[{"type":"sms","label":"00","value":"DGDD","dest":"106580"}]},{"group":"免费业务","name":"英语大爆炸免费体验（每周三1期）","opts":[{"type":"sms","label":"00","value":"DBZTY","dest":"106580"}]},{"group":"免费业务","name":"体育手机报免费版（每周二1期）","opts":[{"type":"sms","label":"00","value":"FYTYTY","dest":"106580"}]},{"group":"免费业务","name":"移周刊（每周五1期）","opts":[{"type":"sms","label":"09","value":"YZK","dest":"106581"}]},{"group":"免费业务","name":"5G消息-早晚安计划（自定义）","opts":[{"type":"url","label":"","value":"https://rcs.10086.cn/i/#/?I3Mc625lKjw"}]},{"group":"免费业务","name":"专属流量权益-10GB（万能副卡）","opts":[{"type":"sms","label":"","value":"KTLQYB","dest":"10086"}]},{"group":"免费业务","name":"云宽带万能副卡流量包2025（20GB/月）","opts":[{"type":"sms","label":"","value":"KTYKDFKLLHD2025","dest":"10086"}]},{"group":"免费业务","name":"校园WLAN特惠套餐（校园卡免费 CMCC-EDU）","opts":[{"type":"sms","label":"","value":"KTTHEDU","dest":"10086"}]},{"group":"免费业务","name":"校园国长优惠包（最高减免10元）","opts":[{"type":"sms","label":"","value":"KTXYGCYHB","dest":"10086"}]},{"group":"免费业务","name":"校园好友用移动（组队得流量）","opts":[{"type":"url","label":"","value":"https://service.bj.10086.cn/nwt/portal/campusChatPlan"}]},{"group":"免费业务","name":"IPTV特惠月包流量权益（5GB/月）","opts":[{"type":"url","label":"","value":"https://xyw.bj.10086.cn/static/pages/vgop/bizsupport/#/IPTVFlow"}]},{"group":"免费业务","name":"星级话费透支服务","opts":[{"type":"sms","label":"","value":"KTED","dest":"10086"}]},{"group":"免费业务","name":"全球通专属短信权益包（按月领取）","opts":[{"type":"sms","label":"普卡50条","value":"DXTQ50","dest":"10086"},{"type":"sms","label":"银卡50条","value":"DX50","dest":"10086"},{"type":"text","label":"","value":"金卡100条：自动到账"},{"type":"text","label":"","value":"白金卡150条：自动到账"},{"type":"text","label":"","value":"钻石卡200条：自动到账"},{"type":"text","label":"","value":"卓越钻石卡200条：自动到账"}]},{"group":"免费业务","name":"全球通专属国漫流量月包","opts":[{"type":"sms","label":"","value":"GMQQT","dest":"10086"}]},{"group":"免费业务","name":"全球通5G-A加速服务（全球通金、银、普卡）","opts":[{"type":"url","label":"","value":"https://service.bj.10086.cn/nwt/portal/globalPassLegalRight"}]},{"group":"免费业务","name":"全球通专享宽带提速服务","opts":[{"type":"sms","label":"普卡、银卡、金卡","value":"QQT500","dest":"10086"},{"type":"sms","label":"白金卡、钻石卡","value":"QQT1000","dest":"10086"}]},{"group":"免费业务","name":"流量礼包专享1000M宽带提速服务（套餐资源升级98元档及以上专享）","opts":[{"type":"sms","label":"","value":"KTLL1000","dest":"10086"}]},{"group":"免费业务","name":"好礼多多专享1000M宽带提速权益（好礼多多20GB档及以上专享）","opts":[{"type":"sms","label":"","value":"HLDD1000","dest":"10086"}]},{"group":"免费业务","name":"网龄回馈专享1000M宽带提速权益（网龄回馈倍享礼优享档及以上专享）","opts":[{"type":"sms","label":"","value":"WLHK1000","dest":"10086"}]},{"group":"免费业务","name":"全家移动享好礼300M提速包（补领）","opts":[{"type":"url","label":"","value":"https://mop.bmcc.com.cn/statics/page/mkt/#/moveFamilyExchange"}]},{"group":"免费业务","name":"移动光宽带智家通道服务0元/月（主宽带500M及以上）","opts":[{"type":"text","label":"","value":"营业厅、网格通"}]},{"group":"免费业务","name":"家庭固话（免月租费）","opts":[{"type":"text","label":"","value":"营业厅"}]},{"group":"免费业务","name":"家庭宽带公网IP0元包（通州除外）","opts":[{"type":"text","label":"","value":"致电 10086123 建单，由各区宽带部门审批"}]},{"group":"流量业务","name":"10元安心流量包（目标客户）","opts":[{"type":"url","label":"","value":"https://wx.10086.cn/qwhdhub/diy-client/1126078652?A_C_CODE=03aypQv7T2"}]},{"group":"流量业务","name":"+1元流量加倍活动（目标客户）","opts":[{"type":"url","label":"","value":"https://service.bj.10086.cn/nwt/portal/oneYuanTrafficDouble"}]},{"group":"流量业务","name":"承诺套餐享优惠50元档（目标客户）","opts":[{"type":"url","label":"","value":"https://ysmapp.bj.10086.cn/app/channel-web/busiCore/showIndexCommon.action?submitWarePackageId=A1000645&channel=app_share&&code=WWFWB001452&empCode=WWFWB001452&nbc=d8f82a503d62c4e30d02fd66a952068e"}]},{"group":"流量业务","name":"百G畅享年包（目标客户）","opts":[{"type":"url","label":"","value":"https://wx.10086.cn/qwhdhub/diy-client/1126078306?A_C_CODE=TbIKpSFF1P"}]},{"group":"流量业务","name":"放心用流量包（目标客户）","opts":[{"type":"url","label":"","value":"https://wx.10086.cn/qwhdhub/diy-client/1126077077?A_C_CODE=Lo8CtXaxpw"}]},{"group":"流量业务","name":"臻享特惠流量包（目标客户）","opts":[{"type":"url","label":"","value":"https://service.bj.10086.cn/nwt/portal/premiumTraffic"}]},{"group":"流量业务","name":"优享流量券活动（目标客户）","opts":[{"type":"url","label":"","value":"https://ysmapp.bj.10086.cn/app/channel-web/busiCore/showIndexCommon.action?submitWarePackageId=A1000649&channel=app_share&&code=WWFWB001452&empCode=WWFWB001452&nbc=d536a8f7c378b00fe9c9ceca5a813ef5"}]},{"group":"流量业务","name":"新流量包有礼活动（目标客户）","opts":[{"type":"url","label":"","value":"https://service.bj.10086.cn/m/trafficWellNew/index.action"}]},{"group":"流量业务","name":"10元10GB畅用流量包","opts":[{"type":"url","label":"","value":"https://service.bj.10086.cn/nwt/portal/careFreeFlowPackage"}]},{"group":"流量业务","name":"预存话费享大礼包","opts":[{"type":"url","label":"120元档","value":"https://service.bj.10086.cn/nwt/portal/prepaidCreditGift120"},{"type":"url","label":"240元档","value":"https://service.bj.10086.cn/nwt/portal/prepaidCreditGift240"},{"type":"url","label":"360元档","value":"https://service.bj.10086.cn/nwt/portal/prepaidCreditGift360"},{"type":"url","label":"600元档","value":"https://service.bj.10086.cn/nwt/portal/prepaidCreditGift600"},{"type":"url","label":"720元档","value":"https://service.bj.10086.cn/nwt/portal/prepaidCreditGift720"},{"type":"url","label":"2400元档","value":"https://service.bj.10086.cn/nwt/portal/prepaidCreditGift2400"}]},{"group":"流量业务","name":"承诺消费得权益多重礼（亿通行、中石油、中石化、京东养车、果多美等）","opts":[{"type":"url","label":"","value":"https://xcxp.bj.10086.cn/rights-front/dist/#/act/yipinyiqu"}]},{"group":"流量业务","name":"好礼多多（新）流量版（流量）","opts":[{"type":"url","label":"","value":"https://service.bj.10086.cn/nwt/portal/initGiftMoreProDataNM"}]},{"group":"流量业务","name":"好礼多多（新）会员版（流量+Plus通兑券）","opts":[{"type":"url","label":"","value":"https://service.bj.10086.cn/nwt/portal/initGiftMoreProData"}]},{"group":"流量业务","name":"网龄回馈倍享礼（流量+Plus通兑券）","opts":[{"type":"url","label":"","value":"https://wx.10086.cn/website/businessPlatform/newCustomShopDetail?personalPageId=2026041611210569402006010"}]},{"group":"流量业务","name":"99Plus（流量+权益）","opts":[{"type":"url","label":"","value":"https://xcxp.bj.10086.cn/rights-front/dist/#/99plus"}]},{"group":"流量业务","name":"99Plus（新）（流量通话2选1+权益）","opts":[{"type":"url","label":"","value":"https://xcxp.bj.10086.cn/rights-front/dist/#/99plus2"}]},{"group":"流量业务","name":"139青春版（校园卡专享）","opts":[{"type":"url","label":"","value":"https://xcxp.bj.10086.cn/rights-front/dist/#/139plus"}]},{"group":"流量业务","name":"福利畅看礼（流量+咪咕权益）","opts":[{"type":"url","label":"","value":"https://service.bj.10086.cn/nwt/portal/initMProduct61Data"}]},{"group":"流量业务","name":"权益流量融合包20元档（流量+Plus通兑券）","opts":[{"type":"url","label":"","value":"https://xcx.bmcc.com.cn/miniapp-web/crm-business-template?productId=59"}]},{"group":"流量业务","name":"5G-A流量包","opts":[{"type":"url","label":"","value":"https://wx.10086.cn/website/businessPlatform/shopDetail?productId=2175136&productCode=6882548"}]},{"group":"流量业务","name":"动感地带潮玩包（30岁以下客户）","opts":[{"type":"url","label":"","value":"https://dev.coc.10086.cn/coc/canvas/package-h5-canvas/online/dgddcwb15y"},{"type":"url","label":"","value":"https://dev.coc.10086.cn/coc/canvas/package-h5-canvas/online/dgddcwb25y"}]},{"group":"流量业务","name":"双百4小时短促流量包（1元/次）","opts":[{"type":"url","label":"","value":"https://xyw.bj.10086.cn/static/pages/vgop/mkt/#/cloudDiskDoubleBai"}]},{"group":"流量业务","name":"爱家共享融合活动（2～4个号码）","opts":[{"type":"url","label":"","value":"https://service.bj.10086.cn/nwt/portal/loveHome2026"}]}]}</script>
+<script type="application/json" id="raw">{"title":"北京移动免费业务一览表","sub":"自用，取自【King €hou】整理","items":[{"group":"快捷入口","name":"app 一键查","opts":[{"type":"url","label":"","value":"https://dx.10086.cn/A/NOoiMg"}]},{"group":"快捷入口","name":"已定业务","opts":[{"type":"url","label":"","value":"https://dx.10086.cn/A/0k6JBVre"}]},{"group":"快捷入口","name":"卡劵","opts":[{"type":"url","label":"","value":"https://dx.10086.cn/h9vP"}]},{"group":"免费业务","name":"北京移动全球通新年音乐会门票（抽奖）","opts":[{"type":"url","label":"","value":"https://h5.bj.10086.cn/cmcc_activity/act-qqtysj/index.html"}]},{"group":"免费业务","name":"超级SIM卡-补换卡（全球通普卡及以上客户免费）","opts":[{"type":"text","label":"","value":"营业厅"}]},{"group":"免费业务","name":"网龄成长计划","opts":[{"type":"url","label":"","value":"https://dev.coc.10086.cn/coc/web6/ageFeedbackV2/"}]},{"group":"免费业务","name":"流量节节高任务（每月4日起可领）","opts":[{"type":"url","label":"","value":"https://service.bj.10086.cn/nwt/portal/trafficStepUp"}]},{"group":"免费业务","name":"体验官服务包（每月3GB通用流量）","opts":[{"type":"url","label":"","value":"https://service.bj.10086.cn/nwt/portal/tyFreeProPage"}]},{"group":"免费业务","name":"5GA北交大包（有效期2个月）","opts":[{"type":"url","label":"","value":"https://xyw.bj.10086.cn/static/pages/vgop/mkt/#/jiaoDaPackage"}]},{"group":"免费业务","name":"5G-A高铁尊享服务体验包","opts":[{"type":"url","label":"","value":"https://dev.coc.10086.cn/coc/web6/railPackage/?pageId=2114631313827336192&channelId=P00000004914"}]},{"group":"免费业务","name":"活动场景体验包（每月可领1次）","opts":[{"type":"url","label":"","value":"https://wx.10086.cn/website/businessPlatform/shopDetail?productId=2180001&productCode=15570809"}]},{"group":"免费业务","name":"5G-A场馆提速包（每月可领4次）","opts":[{"type":"url","label":"","value":"https://wx.10086.cn/website/businessPlatform/shopDetail?productId=2180654&productCode=6611842"}]},{"group":"免费业务","name":"5G优享速率体验","opts":[{"type":"sms","label":"","value":"KT5GSLTY","dest":"10086"}]},{"group":"免费业务","name":"套餐资源升级礼（承诺套餐不降档）","opts":[{"type":"url","label":"","value":"https://service.bj.10086.cn/nwt/portal/packageResourceUpGift"}]},{"group":"免费业务","name":"承诺消费预存赠费（低消按前三月均值）","opts":[{"type":"text","label":"","value":"打 10086123 登记需求，坐等专员回电即可办理"}]},{"group":"免费业务","name":"承诺低消有礼回馈版18元档（低消按前三月均值）","opts":[{"type":"text","label":"","value":"打 10086123 登记需求，坐等专员回电即可办理"}]},{"group":"免费业务","name":"承诺低消资源回馈版（低消按前三月均值）","opts":[{"type":"url","label":"","value":"https://service.bj.10086.cn/nwt/portal/cndxzykhb"}]},{"group":"免费业务","name":"承诺低消权益回馈版（低消按前三月均值）","opts":[{"type":"text","label":"","value":"打 10086123 登记需求，坐等专员回电即可办理"}]},{"group":"免费业务","name":"AI铃通体验版","opts":[{"type":"url","label":"","value":"https://wx.10086.cn/website/businessPlatform/shopDetail?productId=2159587&productCode=7693523"}]},{"group":"免费业务","name":"新通话基础会员","opts":[{"type":"sms","label":"","value":"KTXTHJC","dest":"10086"}]},{"group":"免费业务","name":"新通话-趣味通话","opts":[{"type":"sms","label":"","value":"KTQWTH","dest":"10086"}]},{"group":"免费业务","name":"新通话-DC基础功能","opts":[{"type":"sms","label":"","value":"KTXTHDC","dest":"10086"}]},{"group":"免费业务","name":"通话升级服务","opts":[{"type":"url","label":"","value":"https://newcall.5gnewcall.cn:8443/basicservice/"}]},{"group":"免费业务","name":"数字生活特权包","opts":[{"type":"url","label":"","value":"https://dev.coc.10086.cn/coc/web2/numericalLiving/?pageId=1672768668882481152&channelId=P00000003034"}]},{"group":"免费业务","name":"视频彩铃功能","opts":[{"type":"sms","label":"","value":"KTSP","dest":"10086"}]},{"group":"免费业务","name":"音频彩铃功能（免费版）","opts":[{"type":"sms","label":"","value":"KTCLMF","dest":"10086"}]},{"group":"免费业务","name":"咪咕AI名片体验包","opts":[{"type":"text","label":"","value":"“中移AI名片”小程序"}]},{"group":"免费业务","name":"防诈骗来电号码提示服务","opts":[{"type":"sms","label":"","value":"KTTXCY","dest":"10086"}]},{"group":"免费业务","name":"高频骚扰电话拦截业务","opts":[{"type":"sms","label":"","value":"KTFSR","dest":"10086"}]},{"group":"免费业务","name":"短信免打扰服务","opts":[{"type":"sms","label":"","value":"KTDXJS","dest":"10086"}]},{"group":"免费业务","name":"省心服务2023版","opts":[{"type":"url","label":"","value":"https://service.bj.10086.cn/m/initMobilePro/initMProduct002Data.action"}]},{"group":"免费业务","name":"新业务礼包（含北京移动黄金会员生活版）","opts":[{"type":"sms","label":"","value":"KTXYWLB","dest":"10086"}]},{"group":"免费业务","name":"北京移动黄金会员生活版（12个月）","opts":[{"type":"sms","label":"","value":"KTPLUSRHB","dest":"10086"}]},{"group":"免费业务","name":"北京移动黄金会员生活版年礼包","opts":[{"type":"sms","label":"","value":"KTHJRHNB","dest":"10086"}]},{"group":"免费业务","name":"咪咕视频钻石会员年包合约（含北京移动黄金会员生活版年包）","opts":[{"type":"url","label":"","value":"https://xyw.bj.10086.cn/static/pages/vgop/mkt/#/miguVideoYear"}]},{"group":"免费业务","name":"咪咕视频会员体验包","opts":[{"type":"sms","label":"","value":"KTMGSPTYB","dest":"10086"}]},{"group":"免费业务","name":"咪咕视频足球全通体验包","opts":[{"type":"url","label":"","value":"https://xyw.bj.10086.cn/static/pages/vgop/mkt/#/miguFootball1119"}]},{"group":"免费业务","name":"咪咕视频篮球通体验包","opts":[{"type":"url","label":"","value":"https://xyw.bj.10086.cn/static/pages/vgop/mkt/#/miguBasketball1119"}]},{"group":"免费业务","name":"云游戏会员体验包","opts":[{"type":"sms","label":"","value":"KTYXTYB","dest":"10086"}]},{"group":"免费业务","name":"多方通话（全国版）","opts":[{"type":"sms","label":"","value":"KTDFTHYW","dest":"10086"}]},{"group":"免费业务","name":"移动秘书（仅全球通后付费客户免费）","opts":[{"type":"sms","label":"","value":"KTYDMS","dest":"10086"}]},{"group":"免费业务","name":"新闻早晚报免费体验（每日2期）","opts":[{"type":"sms","label":"","value":"CXPTY","dest":"10658000"}]},{"group":"免费业务","name":"5G头条资讯手机报（每日1期）","opts":[{"type":"text","label":"","value":"营业厅"}]},{"group":"免费业务","name":"5G文娱头条手机报（每周五1期）","opts":[{"type":"text","label":"","value":"营业厅"}]},{"group":"免费业务","name":"全球通专刊（免费）（每周日1期）","opts":[{"type":"sms","label":"","value":"QQT","dest":"10658000"}]},{"group":"免费业务","name":"动感地带专刊（免费）（每周六1期）","opts":[{"type":"sms","label":"","value":"DGDD","dest":"10658000"}]},{"group":"免费业务","name":"英语大爆炸免费体验（每周三1期）","opts":[{"type":"sms","label":"","value":"DBZTY","dest":"10658000"}]},{"group":"免费业务","name":"体育手机报免费版（每周二1期）","opts":[{"type":"sms","label":"","value":"FYTYTY","dest":"10658000"}]},{"group":"免费业务","name":"移周刊（每周五1期）","opts":[{"type":"sms","label":"","value":"YZK","dest":"10658109"}]},{"group":"免费业务","name":"5G消息-早晚安计划（自定义）","opts":[{"type":"url","label":"","value":"https://rcs.10086.cn/i/#/?I3Mc625lKjw"}]},{"group":"免费业务","name":"专属流量权益-10GB（万能副卡）","opts":[{"type":"sms","label":"","value":"KTLQYB","dest":"10086"}]},{"group":"免费业务","name":"云宽带万能副卡流量包2025（20GB/月）","opts":[{"type":"sms","label":"","value":"KTYKDFKLLHD2025","dest":"10086"}]},{"group":"免费业务","name":"校园WLAN特惠套餐（校园卡免费 CMCC-EDU）","opts":[{"type":"sms","label":"","value":"KTTHEDU","dest":"10086"}]},{"group":"免费业务","name":"校园国长优惠包（最高减免10元）","opts":[{"type":"sms","label":"","value":"KTXYGCYHB","dest":"10086"}]},{"group":"免费业务","name":"校园好友用移动（组队得流量）","opts":[{"type":"url","label":"","value":"https://service.bj.10086.cn/nwt/portal/campusChatPlan"}]},{"group":"免费业务","name":"IPTV特惠月包流量权益（5GB/月）","opts":[{"type":"url","label":"","value":"https://xyw.bj.10086.cn/static/pages/vgop/bizsupport/#/IPTVFlow"}]},{"group":"免费业务","name":"星级话费透支服务","opts":[{"type":"sms","label":"","value":"KTED","dest":"10086"}]},{"group":"免费业务","name":"全球通专属短信权益包（按月领取）","opts":[{"type":"sms","label":"普卡50条","value":"DXTQ50","dest":"10086"},{"type":"sms","label":"银卡50条","value":"DX50","dest":"10086"},{"type":"text","label":"","value":"金卡100条：自动到账"},{"type":"text","label":"","value":"白金卡150条：自动到账"},{"type":"text","label":"","value":"钻石卡200条：自动到账"},{"type":"text","label":"","value":"卓越钻石卡200条：自动到账"}]},{"group":"免费业务","name":"全球通专属国漫流量月包","opts":[{"type":"sms","label":"","value":"GMQQT","dest":"10086"}]},{"group":"免费业务","name":"全球通5G-A加速服务（全球通金、银、普卡）","opts":[{"type":"url","label":"","value":"https://service.bj.10086.cn/nwt/portal/globalPassLegalRight"}]},{"group":"免费业务","name":"全球通专享宽带提速服务","opts":[{"type":"sms","label":"普卡、银卡、金卡","value":"QQT500","dest":"10086"},{"type":"sms","label":"白金卡、钻石卡","value":"QQT1000","dest":"10086"}]},{"group":"免费业务","name":"流量礼包专享1000M宽带提速服务（套餐资源升级98元档及以上专享）","opts":[{"type":"sms","label":"","value":"KTLL1000","dest":"10086"}]},{"group":"免费业务","name":"好礼多多专享1000M宽带提速权益（好礼多多20GB档及以上专享）","opts":[{"type":"sms","label":"","value":"HLDD1000","dest":"10086"}]},{"group":"免费业务","name":"网龄回馈专享1000M宽带提速权益（网龄回馈倍享礼优享档及以上专享）","opts":[{"type":"sms","label":"","value":"WLHK1000","dest":"10086"}]},{"group":"免费业务","name":"全家移动享好礼300M提速包（补领）","opts":[{"type":"url","label":"","value":"https://mop.bmcc.com.cn/statics/page/mkt/#/moveFamilyExchange"}]},{"group":"免费业务","name":"移动光宽带智家通道服务0元/月（主宽带500M及以上）","opts":[{"type":"text","label":"","value":"营业厅、网格通"}]},{"group":"免费业务","name":"家庭固话（免月租费）","opts":[{"type":"text","label":"","value":"营业厅"}]},{"group":"免费业务","name":"家庭宽带公网IP0元包（通州除外）","opts":[{"type":"text","label":"","value":"致电 10086123 建单，由各区宽带部门审批"}]},{"group":"流量业务","name":"10元安心流量包（目标客户）","opts":[{"type":"url","label":"","value":"https://wx.10086.cn/qwhdhub/diy-client/1126078652?A_C_CODE=03aypQv7T2"}]},{"group":"流量业务","name":"+1元流量加倍活动（目标客户）","opts":[{"type":"url","label":"","value":"https://service.bj.10086.cn/nwt/portal/oneYuanTrafficDouble"}]},{"group":"流量业务","name":"承诺套餐享优惠50元档（目标客户）","opts":[{"type":"url","label":"","value":"https://ysmapp.bj.10086.cn/app/channel-web/busiCore/showIndexCommon.action?submitWarePackageId=A1000645&channel=app_share&&code=WWFWB001452&empCode=WWFWB001452&nbc=d8f82a503d62c4e30d02fd66a952068e"}]},{"group":"流量业务","name":"百G畅享年包（目标客户）","opts":[{"type":"url","label":"","value":"https://wx.10086.cn/qwhdhub/diy-client/1126078306?A_C_CODE=TbIKpSFF1P"}]},{"group":"流量业务","name":"放心用流量包（目标客户）","opts":[{"type":"url","label":"","value":"https://wx.10086.cn/qwhdhub/diy-client/1126077077?A_C_CODE=Lo8CtXaxpw"}]},{"group":"流量业务","name":"臻享特惠流量包（目标客户）","opts":[{"type":"url","label":"","value":"https://service.bj.10086.cn/nwt/portal/premiumTraffic"}]},{"group":"流量业务","name":"优享流量券活动（目标客户）","opts":[{"type":"url","label":"","value":"https://ysmapp.bj.10086.cn/app/channel-web/busiCore/showIndexCommon.action?submitWarePackageId=A1000649&channel=app_share&&code=WWFWB001452&empCode=WWFWB001452&nbc=d536a8f7c378b00fe9c9ceca5a813ef5"}]},{"group":"流量业务","name":"新流量包有礼活动（目标客户）","opts":[{"type":"url","label":"","value":"https://service.bj.10086.cn/m/trafficWellNew/index.action"}]},{"group":"流量业务","name":"10元10GB畅用流量包","opts":[{"type":"url","label":"","value":"https://service.bj.10086.cn/nwt/portal/careFreeFlowPackage"}]},{"group":"流量业务","name":"预存话费享大礼包","opts":[{"type":"url","label":"120元档","value":"https://service.bj.10086.cn/nwt/portal/prepaidCreditGift120"},{"type":"url","label":"240元档","value":"https://service.bj.10086.cn/nwt/portal/prepaidCreditGift240"},{"type":"url","label":"360元档","value":"https://service.bj.10086.cn/nwt/portal/prepaidCreditGift360"},{"type":"url","label":"600元档","value":"https://service.bj.10086.cn/nwt/portal/prepaidCreditGift600"},{"type":"url","label":"720元档","value":"https://service.bj.10086.cn/nwt/portal/prepaidCreditGift720"},{"type":"url","label":"2400元档","value":"https://service.bj.10086.cn/nwt/portal/prepaidCreditGift2400"}]},{"group":"流量业务","name":"承诺消费得权益多重礼（亿通行、中石油、中石化、京东养车、果多美等）","opts":[{"type":"url","label":"","value":"https://xcxp.bj.10086.cn/rights-front/dist/#/act/yipinyiqu"}]},{"group":"流量业务","name":"好礼多多（新）流量版（流量）","opts":[{"type":"url","label":"","value":"https://service.bj.10086.cn/nwt/portal/initGiftMoreProDataNM"}]},{"group":"流量业务","name":"好礼多多（新）会员版（流量+Plus通兑券）","opts":[{"type":"url","label":"","value":"https://service.bj.10086.cn/nwt/portal/initGiftMoreProData"}]},{"group":"流量业务","name":"网龄回馈倍享礼（流量+Plus通兑券）","opts":[{"type":"url","label":"","value":"https://wx.10086.cn/website/businessPlatform/newCustomShopDetail?personalPageId=2026041611210569402006010"}]},{"group":"流量业务","name":"99Plus（流量+权益）","opts":[{"type":"url","label":"","value":"https://xcxp.bj.10086.cn/rights-front/dist/#/99plus"}]},{"group":"流量业务","name":"99Plus（新）（流量通话2选1+权益）","opts":[{"type":"url","label":"","value":"https://xcxp.bj.10086.cn/rights-front/dist/#/99plus2"}]},{"group":"流量业务","name":"139青春版（校园卡专享）","opts":[{"type":"url","label":"","value":"https://xcxp.bj.10086.cn/rights-front/dist/#/139plus"}]},{"group":"流量业务","name":"福利畅看礼（流量+咪咕权益）","opts":[{"type":"url","label":"","value":"https://service.bj.10086.cn/nwt/portal/initMProduct61Data"}]},{"group":"流量业务","name":"权益流量融合包20元档（流量+Plus通兑券）","opts":[{"type":"url","label":"","value":"https://xcx.bmcc.com.cn/miniapp-web/crm-business-template?productId=59"}]},{"group":"流量业务","name":"5G-A流量包","opts":[{"type":"url","label":"","value":"https://wx.10086.cn/website/businessPlatform/shopDetail?productId=2175136&productCode=6882548"}]},{"group":"流量业务","name":"动感地带潮玩包（30岁以下客户）","opts":[{"type":"url","label":"","value":"https://dev.coc.10086.cn/coc/canvas/package-h5-canvas/online/dgddcwb15y"},{"type":"url","label":"","value":"https://dev.coc.10086.cn/coc/canvas/package-h5-canvas/online/dgddcwb25y"}]},{"group":"流量业务","name":"双百4小时短促流量包（1元/次）","opts":[{"type":"url","label":"","value":"https://xyw.bj.10086.cn/static/pages/vgop/mkt/#/cloudDiskDoubleBai"}]},{"group":"流量业务","name":"爱家共享融合活动（2～4个号码）","opts":[{"type":"url","label":"","value":"https://service.bj.10086.cn/nwt/portal/loveHome2026"}]}]}</script>
 <script>
 (function(){
   var data = JSON.parse(document.getElementById('raw').textContent);
@@ -110,8 +116,6 @@ dialog::backdrop{background:rgba(0,0,0,.42);backdrop-filter:blur(2px)}
 
   document.getElementById('ttl').textContent = data.title || '北京移动业务一览';
   document.getElementById('sub').textContent = data.sub || '';
-  document.getElementById('cnt').textContent = data.items.length;
-  document.getElementById('meter').textContent = '共 ' + data.items.length + ' 条 · 支持搜索';
 
   function toast(msg){
     toastEl.textContent = msg;
@@ -137,16 +141,16 @@ dialog::backdrop{background:rgba(0,0,0,.42);backdrop-filter:blur(2px)}
 
   function openUrl(u){ window.open(u, '_blank', 'noopener'); }
 
-  function runOpt(opt){
-    if (opt.type === 'url') { openUrl(opt.value); return; }
-    if (opt.type === 'sms') {
-      copy(opt.value);
-      if (/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)) {
-        location.href = 'sms:' + opt.dest + '?body=' + encodeURIComponent(opt.value);
-      }
-      return;
-    }
-    toast(opt.value);
+  function hasLink(item){
+    return item.opts.some(function(o){ return o.type === 'url'; });
+  }
+  function linkOpts(item){
+    return item.opts.filter(function(o){ return o.type === 'url'; });
+  }
+  function kw(item){
+    return (item.name + ' ' + item.opts.map(function(o){
+      return (o.label || '') + ' ' + (o.value || '') + ' ' + (o.dest || '');
+    }).join(' ')).toLowerCase();
   }
 
   function showSheet(item){
@@ -154,25 +158,22 @@ dialog::backdrop{background:rgba(0,0,0,.42);backdrop-filter:blur(2px)}
     var hint = document.getElementById('sheetHint');
     var body = document.getElementById('sheetBody');
     t.textContent = item.name;
-    hint.textContent = item.opts.length > 1 ? '共 ' + item.opts.length + ' 个可选项' : '办理方式';
+    hint.textContent = '共 ' + item.opts.length + ' 个可选项';
     body.innerHTML = '';
     item.opts.forEach(function(opt){
       var row = document.createElement('div');
       row.className = 'opt';
       var label = document.createElement('div');
       label.className = 't';
-      if (opt.type === 'url') label.textContent = opt.label || '打开办理页面';
-      else if (opt.type === 'sms') label.textContent = (opt.label ? opt.label + '：' : '') + opt.value + ' → ' + opt.dest;
-      else label.textContent = opt.value;
+      label.textContent = opt.label || '打开办理页面';
       var btnWrap = document.createElement('div');
       btnWrap.className = 'k';
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.textContent = opt.type === 'url' ? '进入' : (opt.type === 'sms' ? '复制指令' : '知道了');
-      btn.addEventListener('click', function(){
-        runOpt(opt);
-        if (opt.type === 'url') sheet.close();
-      });
+      var btn = document.createElement('a');
+      btn.href = opt.value;
+      btn.target = '_blank';
+      btn.rel = 'noopener noreferrer';
+      btn.textContent = '进入';
+      btn.addEventListener('click', function(){ sheet.close(); });
       btnWrap.appendChild(btn);
       row.appendChild(label); row.appendChild(btnWrap);
       body.appendChild(row);
@@ -180,63 +181,121 @@ dialog::backdrop{background:rgba(0,0,0,.42);backdrop-filter:blur(2px)}
     if (sheet.showModal) sheet.showModal(); else sheet.setAttribute('open','');
   }
 
-  function makeRow(item, idx){
+  function makeLinkRow(item){
     var li = document.createElement('li');
     var name = document.createElement('span');
     name.className = 'name';
     name.textContent = item.name;
-
-    var isLink = item.opts.length === 1 && item.opts[0].type === 'url';
+    var links = linkOpts(item);
     var go;
-    if (isLink){
+    if (links.length === 1){
       go = document.createElement('a');
-      go.href = item.opts[0].value;
+      go.href = links[0].value;
       go.target = '_blank';
       go.rel = 'noopener noreferrer';
       go.textContent = '进入';
+      go.addEventListener('click', function(){ toast('已打开：' + item.name); });
     } else {
       go = document.createElement('button');
       go.type = 'button';
-      go.className = 'go';
-      if (item.opts.length === 1 && item.opts[0].type === 'text') go.classList.add('muted');
       go.textContent = '进入';
       go.addEventListener('click', function(){ showSheet(item); });
     }
-    go.className = 'go' + (go.classList.contains('muted') ? ' muted' : '');
+    go.className = 'go';
     li.appendChild(name); li.appendChild(go);
-    li.dataset.k = (item.name + ' ' + item.opts.map(function(o){ return (o.label||'') + ' ' + (o.type==='url' ? '链接' : o.value); }).join(' ')).toLowerCase();
+    li.dataset.k = kw(item);
     return li;
+  }
+
+  function makePlainRow(item){
+    var li = document.createElement('li');
+    var name = document.createElement('span');
+    name.className = 'name';
+    name.textContent = item.name;
+    var way = document.createElement('span');
+    way.className = 'way';
+    item.opts.forEach(function(o){
+      var ln = document.createElement('span');
+      ln.className = 'ln';
+      if (o.type === 'sms'){
+        if (o.label) ln.appendChild(document.createTextNode(o.label + '：'));
+        ln.appendChild(document.createTextNode('发 '));
+        var code = document.createElement('span');
+        code.className = 'code';
+        code.textContent = o.value;
+        code.title = '点击复制指令';
+        code.addEventListener('click', function(){ copy(o.value); });
+        ln.appendChild(code);
+        ln.appendChild(document.createTextNode(' 至 ' + o.dest));
+      } else {
+        ln.appendChild(document.createTextNode(o.value));
+      }
+      way.appendChild(ln);
+    });
+    li.appendChild(name); li.appendChild(way);
+    li.dataset.k = kw(item);
+    return li;
+  }
+
+  function sectionTitle(text, tail){
+    var h = document.createElement('h2');
+    h.appendChild(document.createTextNode(text));
+    if (tail){
+      var s = document.createElement('span');
+      s.className = 'tail';
+      s.textContent = ' · ' + tail;
+      h.appendChild(s);
+    }
+    return h;
   }
 
   function render(filter){
     var f = (filter || '').trim().toLowerCase();
     listEl.innerHTML = '';
-    var order = ORDER;
     var shown = 0;
-    order.forEach(function(g){
-      var items = data.items.filter(function(it){ return it.group === g; });
-      if (!items.length) return;
+    var total = data.items.length;
+    var plainTotal = data.items.filter(function(it){ return !hasLink(it); }).length;
+
+    ORDER.forEach(function(g){
+      var items = data.items.filter(function(it){ return it.group === g && hasLink(it); });
       var rows = [];
-      items.forEach(function(it, i){
-        var li = makeRow(it, i);
+      items.forEach(function(it){
+        var li = makeLinkRow(it);
         if (f && li.dataset.k.indexOf(f) === -1) return;
         rows.push(li);
       });
       if (!rows.length) return;
-      var h = document.createElement('h2');
-      h.textContent = g;
       var ul = document.createElement('ul');
       rows.forEach(function(li){ ul.appendChild(li); });
-      listEl.appendChild(h); listEl.appendChild(ul);
+      listEl.appendChild(sectionTitle(g));
+      listEl.appendChild(ul);
       shown += rows.length;
     });
+
+    var plains = data.items.filter(function(it){ return !hasLink(it); });
+    var prows = [];
+    plains.forEach(function(it){
+      var li = makePlainRow(it);
+      if (f && li.dataset.k.indexOf(f) === -1) return;
+      prows.push(li);
+    });
+    if (prows.length){
+      var ul2 = document.createElement('ul');
+      prows.forEach(function(li){ ul2.appendChild(li); });
+      listEl.appendChild(sectionTitle('无链接业务', '按右侧办理方式办理'));
+      listEl.appendChild(ul2);
+      shown += prows.length;
+    }
+
     if (!shown){
       var p = document.createElement('div');
       p.className = 'empty';
       p.textContent = '没有匹配的业务，换个关键词试试';
       listEl.appendChild(p);
     }
-    document.getElementById('meter').textContent = f ? ('匹配 ' + shown + ' 条') : ('共 ' + data.items.length + ' 条 · 支持搜索');
+    document.getElementById('meter').textContent = f
+      ? ('匹配 ' + shown + ' 条')
+      : ('共 ' + total + ' 条 · 有链接 ' + (total - plainTotal) + ' 条 · 无链接 ' + plainTotal + ' 条');
   }
 
   qEl.addEventListener('input', function(){ render(qEl.value); });
